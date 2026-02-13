@@ -9,15 +9,16 @@ interface LayoutProps {
   onNavigate: (screen: ScreenType) => void;
   isLoggedIn?: boolean;
   onLogout?: () => void;
+  cartItemCount?: number;
 }
 
-export const Layout = ({ children, onNavigate, isLoggedIn = true, onLogout }: LayoutProps) => {
+export const Layout = ({ children, onNavigate, isLoggedIn = true, onLogout, cartItemCount = 0 }: LayoutProps) => {
   return (
     <div className="min-h-screen bg-[#FDFBF7] font-sans text-[#3E2723] flex flex-col relative">
       {/* Gradient overlay for navbar visibility on light backgrounds */}
       <div className="fixed top-0 left-0 right-0 h-32 bg-gradient-to-b from-black/30 via-black/10 to-transparent pointer-events-none z-40" />
       
-      <Navbar onNavigate={onNavigate} isLoggedIn={isLoggedIn} onLogout={onLogout} />
+      <Navbar onNavigate={onNavigate} isLoggedIn={isLoggedIn} onLogout={onLogout} cartItemCount={cartItemCount} />
       {/* Removed max-w constraints and padding from main to allow full width hero */}
       <main className="flex-grow w-full">
         <motion.div

@@ -93,7 +93,7 @@ export const HomeScreen = ({ onNavigate }: HomeScreenProps) => {
           />
           <ImageWithFallback 
             src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1200&q=60&auto=format&fit=crop"
-            alt="Esbak Kitchen Atmosphere"
+            alt="Ohana Pizza, Restaurant and Lounge Atmosphere"
             className={`w-full h-full object-cover transition-opacity duration-500 ${heroImageLoaded ? 'opacity-100' : 'opacity-0'}`}
             style={{ 
               willChange: 'opacity',
@@ -121,13 +121,13 @@ export const HomeScreen = ({ onNavigate }: HomeScreenProps) => {
                 transition={{ delay: 0.3, duration: 0.8 }}
                 className="text-sm sm:text-base text-[#D7CCC8] font-medium mb-3 md:mb-4 tracking-wide uppercase"
               >
-                Experience Ghana's Finest
+                Pizza • Restaurant • Lounge
               </motion.p>
               <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-4 md:mb-6 tracking-tight drop-shadow-lg">
-                Welcome to <span className="text-[#D7CCC8]">Esbak</span>
+                Welcome to <span className="text-[#D7CCC8]">Ohana</span>
               </h1>
               <p className="text-lg sm:text-xl md:text-2xl text-white/90 max-w-2xl mx-auto font-medium drop-shadow-md mb-4">
-                Authentic flavors, unforgettable moments.
+                Authentic pizza, fine dining, and vibrant lounge experience.
               </p>
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
@@ -256,6 +256,55 @@ export const HomeScreen = ({ onNavigate }: HomeScreenProps) => {
 
       {/* Additional Content Section */}
       <div className="relative z-20 px-4 py-12 md:py-20 bg-[#FDFBF7] mt-32 md:mt-0">
+        {/* Special Offers Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="max-w-6xl mx-auto mb-16"
+        >
+          <div className="bg-gradient-to-r from-[#8D6E63] to-[#5D4037] rounded-3xl p-8 md:p-12 text-white shadow-2xl relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2" />
+            
+            <div className="relative z-10 grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <span className="inline-block px-4 py-1 bg-white/20 rounded-full text-sm font-semibold mb-4">
+                  🎉 Limited Time Offer
+                </span>
+                <h3 className="text-3xl md:text-4xl font-bold mb-4">
+                  Happy Hour Special!
+                </h3>
+                <p className="text-white/90 text-lg mb-6">
+                  Get 50% off all cocktails and appetizers every Thursday-Saturday, 6PM-9PM in our lounge.
+                </p>
+                <button
+                  onClick={() => onNavigate('MENU')}
+                  className="px-8 py-3 bg-white text-[#8D6E63] rounded-full font-bold hover:bg-[#FDFBF7] transition-colors shadow-lg"
+                >
+                  View Menu
+                </button>
+              </div>
+              
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center">
+                  <p className="text-4xl font-bold mb-2">50%</p>
+                  <p className="text-sm text-white/80">Off Cocktails</p>
+                </div>
+                <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center">
+                  <p className="text-4xl font-bold mb-2">2+1</p>
+                  <p className="text-sm text-white/80">Pizza Deal</p>
+                </div>
+                <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center col-span-2">
+                  <p className="text-2xl font-bold mb-2">Free Delivery</p>
+                  <p className="text-sm text-white/80">On orders above GH₵100</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0 }}
@@ -265,13 +314,116 @@ export const HomeScreen = ({ onNavigate }: HomeScreenProps) => {
           >
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#3E2723] mb-6 md:mb-8">
               Experience Authentic
-              <span className="block text-[#8D6E63]">Ghanaian Cuisine</span>
+              <span className="block text-[#8D6E63]">Pizza & Fine Dining</span>
             </h2>
             <p className="text-base md:text-lg text-[#5D4037]/80 max-w-2xl mx-auto leading-relaxed px-4">
-              From traditional jollof rice to spicy kelewele, every dish tells a story of rich heritage and bold flavors that will transport you to the heart of Ghana.
+              From wood-fired pizzas to gourmet dishes and signature cocktails, every experience at Ohana tells a story of quality, flavor, and unforgettable moments in our vibrant lounge atmosphere.
             </p>
           </motion.div>
         </div>
+
+        {/* About Us Preview Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="max-w-6xl mx-auto mt-20 md:mt-32"
+        >
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+            <div className="order-2 md:order-1">
+              <span className="inline-block px-4 py-1 bg-[#8D6E63]/10 text-[#8D6E63] rounded-full text-sm font-semibold mb-4">
+                Our Story
+              </span>
+              <h3 className="text-3xl md:text-4xl font-bold text-[#3E2723] mb-4">
+                About Ohana Pizza, Restaurant & Lounge
+              </h3>
+              <p className="text-[#5D4037]/80 leading-relaxed mb-6">
+                Founded in the heart of Kumasi Abuakwa, we began with a simple mission: to serve delicious pizza, authentic cuisine, and provide a vibrant lounge experience in a modern, welcoming environment.
+              </p>
+              <p className="text-[#5D4037]/80 leading-relaxed mb-8">
+                We believe that great food and atmosphere bring people together. That's why we source our ingredients locally from farmers in the Ashanti Region, ensuring every bite bursts with freshness and flavor.
+              </p>
+              <button
+                onClick={() => onNavigate('ABOUT')}
+                className="px-8 py-3 bg-[#8D6E63] text-white rounded-full font-semibold hover:bg-[#795548] transition-colors shadow-lg"
+              >
+                Learn More About Us
+              </button>
+            </div>
+            <div className="order-1 md:order-2">
+              <div className="relative">
+                <img 
+                  src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=2070" 
+                  alt="Restaurant Interior" 
+                  className="rounded-2xl shadow-2xl w-full h-[300px] md:h-[400px] object-cover"
+                />
+                <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-[#8D6E63]/20 rounded-2xl -z-10" />
+                <div className="absolute -top-6 -right-6 w-32 h-32 bg-[#D7CCC8]/30 rounded-2xl -z-10" />
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Contact Us Preview Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="max-w-6xl mx-auto mt-20 md:mt-32"
+        >
+          <div className="bg-gradient-to-br from-[#8D6E63] to-[#5D4037] rounded-3xl p-8 md:p-12 text-white shadow-2xl">
+            <div className="text-center mb-12">
+              <h3 className="text-3xl md:text-4xl font-bold mb-4">Get In Touch</h3>
+              <p className="text-white/90 text-lg max-w-2xl mx-auto">
+                Have questions or want to make a reservation? We'd love to hear from you!
+              </p>
+            </div>
+            
+            <div className="grid md:grid-cols-3 gap-6 mb-8">
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center">
+                <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <h4 className="font-bold mb-2">Location</h4>
+                <p className="text-sm text-white/80">Kumasi Abuakwa<br/>Ashanti Region</p>
+              </div>
+              
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center">
+                <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                </div>
+                <h4 className="font-bold mb-2">Phone</h4>
+                <p className="text-sm text-white/80">+233 24 456 7890</p>
+              </div>
+              
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center">
+                <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <h4 className="font-bold mb-2">Email</h4>
+                <p className="text-sm text-white/80">hello@ohanapizza.com</p>
+              </div>
+            </div>
+            
+            <div className="text-center">
+              <button
+                onClick={() => onNavigate('CONTACT')}
+                className="px-8 py-3 bg-white text-[#8D6E63] rounded-full font-bold hover:bg-[#FDFBF7] transition-colors shadow-lg"
+              >
+                Contact Us
+              </button>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </div>
   );

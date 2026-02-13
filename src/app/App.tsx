@@ -167,8 +167,10 @@ export default function App() {
     }
   };
 
+  const cartTotalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+
   return (
-    <Layout onNavigate={navigate} isLoggedIn={isLoggedIn} onLogout={handleLogout}>
+    <Layout onNavigate={navigate} isLoggedIn={isLoggedIn} onLogout={handleLogout} cartItemCount={cartTotalItems}>
       <Toaster position="top-center" />
       {renderScreen()}
     </Layout>

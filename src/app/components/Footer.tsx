@@ -19,10 +19,10 @@ export const Footer = ({ onNavigate }: FooterProps) => {
       <div className="relative bg-[#2C2C2C] pt-16 md:pt-32 pb-6 md:pb-8">
         {/* Elegant ESBAK Background Design */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          {/* Large subtle ESBAK text as background */}
+          {/* Large subtle OHANA text as background */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none opacity-[0.03]">
             <div className="text-[18rem] md:text-[22rem] font-bold text-white whitespace-nowrap tracking-wider">
-              ESBAK
+              OHANA
             </div>
           </div>
           
@@ -67,10 +67,10 @@ export const Footer = ({ onNavigate }: FooterProps) => {
             />
           </svg>
           
-          {/* Small "KITCHEN" text accent */}
+          {/* Small "LOUNGE" text accent */}
           <div className="absolute bottom-16 right-16 select-none opacity-[0.08] rotate-[-5deg]">
             <div className="text-6xl font-bold text-white tracking-widest">
-              KITCHEN
+              LOUNGE
             </div>
           </div>
         </div>
@@ -84,20 +84,27 @@ export const Footer = ({ onNavigate }: FooterProps) => {
           {/* Brand Column */}
           <div className="space-y-4 md:space-y-6">
             <div onClick={() => onNavigate('HOME')} className="cursor-pointer">
-              <h2 className="text-2xl md:text-3xl font-bold text-white mb-1 md:mb-2 tracking-tight">ESBAK</h2>
-              <p className="text-[#8D6E63] text-xs md:text-sm font-medium uppercase tracking-widest">Kitchen</p>
+              <h2 className="text-2xl md:text-3xl font-bold text-white mb-1 md:mb-2 tracking-tight">OHANA</h2>
+              <p className="text-[#8D6E63] text-xs md:text-sm font-medium uppercase tracking-widest">Pizza, Restaurant & Lounge</p>
             </div>
             <p className="text-xs md:text-sm italic text-[#E0E0E0]/80">
-              "Authentic flavors, modern convenience"
+              "Great food, great vibes, great times"
             </p>
             <p className="text-xs md:text-sm leading-relaxed hidden md:block">
-              Experience the best of Ghanaian cuisine with our self-service kiosk. Fresh ingredients, traditional recipes, served your way.
+              Experience the best of pizza, fine dining, and lounge entertainment. Fresh ingredients, authentic recipes, and unforgettable atmosphere.
             </p>
             <div className="flex gap-3 md:gap-4 pt-1 md:pt-2">
-              {[Facebook, Instagram, Twitter].map((Icon, index) => (
+              {[
+                { Icon: Facebook, url: 'https://facebook.com/ohanapizza', label: 'Facebook' },
+                { Icon: Instagram, url: 'https://instagram.com/ohanapizza', label: 'Instagram' },
+                { Icon: Twitter, url: 'https://twitter.com/ohanapizza', label: 'Twitter' }
+              ].map(({ Icon, url, label }, index) => (
                 <a 
                   key={index} 
-                  href="#" 
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
                   className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#8D6E63] hover:text-white transition-all duration-300 group"
                 >
                   <Icon size={16} className="md:w-5 md:h-5 group-hover:scale-110 transition-transform" />
@@ -147,12 +154,12 @@ export const Footer = ({ onNavigate }: FooterProps) => {
                 <li className="flex items-start gap-2 md:gap-3">
                   <MapPin size={14} className="md:w-[18px] md:h-[18px] text-[#8D6E63] mt-0.5 shrink-0" />
                   <a 
-                    href="https://www.google.com/maps/search/Sunyani"
+                    href="https://www.google.com/maps/search/Kumasi+Abuakwa"
                     target="_blank"
                     rel="noopener noreferrer" 
                     className="text-xs md:text-sm hover:text-[#8D6E63] transition-colors"
                   >
-                    Sunyani, Bono Region
+                    Kumasi Abuakwa, Ashanti Region
                   </a>
                 </li>
                 <li className="flex items-center gap-2 md:gap-3">
@@ -163,15 +170,17 @@ export const Footer = ({ onNavigate }: FooterProps) => {
                 </li>
                 <li className="flex items-center gap-2 md:gap-3">
                   <Mail size={14} className="md:w-[18px] md:h-[18px] text-[#8D6E63] shrink-0" />
-                  <a href="mailto:hello@esbakkitchen.com" className="text-xs md:text-sm hover:text-[#8D6E63] transition-colors break-all">
-                    hello@esbakkitchen.com
+                  <a href="mailto:hello@ohanapizza.com" className="text-xs md:text-sm hover:text-[#8D6E63] transition-colors break-all">
+                    hello@ohanapizza.com
                   </a>
                 </li>
                 <li className="flex items-start gap-2 md:gap-3 pt-1 md:pt-2">
                   <Clock size={14} className="md:w-[18px] md:h-[18px] text-[#8D6E63] mt-0.5 shrink-0" />
                   <div className="text-xs md:text-sm space-y-0.5 md:space-y-1">
-                    <p><span className="font-semibold text-white">Mon-Fri:</span> 10AM-10PM</p>
-                    <p><span className="font-semibold text-white">Sat-Sun:</span> 9AM-11PM</p>
+                    <p className="font-semibold text-white">Restaurant & Pizza:</p>
+                    <p><span className="font-semibold text-white">Mon-Sun:</span> 11AM-10PM</p>
+                    <p className="font-semibold text-white mt-2">Lounge:</p>
+                    <p><span className="font-semibold text-white">Thu-Sat:</span> 6PM-2AM</p>
                   </div>
                 </li>
               </ul>
@@ -200,7 +209,7 @@ export const Footer = ({ onNavigate }: FooterProps) => {
 
         {/* Bottom Bar */}
         <div className="border-t border-white/10 pt-4 md:pt-8 flex flex-col md:flex-row items-center justify-between gap-3 md:gap-4 text-[10px] md:text-xs text-white/50">
-          <p>&copy; {new Date().getFullYear()} Esbak Kitchen. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Ohana Pizza, Restaurant and Lounge. All rights reserved.</p>
           
           <div className="flex gap-4 md:gap-6">
             <button onClick={() => onNavigate('ABOUT')} className="hover:text-white transition-colors">About Us</button>

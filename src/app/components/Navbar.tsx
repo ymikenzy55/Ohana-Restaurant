@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MapPin, HelpCircle, LogIn, User, Phone, X } from 'lucide-react';
+import { MapPin, HelpCircle, LogIn, User, Phone, X, Menu, ShoppingCart, Mail, Info } from 'lucide-react';
 import { format } from 'date-fns';
 import { ScreenType } from '../types';
 import { Button } from './Button';
@@ -9,9 +9,10 @@ interface NavbarProps {
   onNavigate?: (screen: ScreenType) => void;
   isLoggedIn?: boolean;
   onLogout?: () => void;
+  cartItemCount?: number;
 }
 
-export const Navbar = ({ onNavigate, isLoggedIn, onLogout }: NavbarProps) => {
+export const Navbar = ({ onNavigate, isLoggedIn, onLogout, cartItemCount = 0 }: NavbarProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [currentTime, setCurrentTime] = useState(new Date());
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -63,12 +64,12 @@ export const Navbar = ({ onNavigate, isLoggedIn, onLogout }: NavbarProps) => {
             className={`font-bold tracking-tight flex flex-col ${isScrolled ? 'text-[#5D4037]' : 'text-white'}`}
             layout
           >
-            <h1 className={`${isScrolled ? 'text-xl md:text-2xl' : 'text-2xl md:text-3xl'} leading-none transition-all`}>ESBAK</h1>
-            <span className={`text-xs md:text-sm font-medium tracking-widest uppercase ${isScrolled ? 'text-[#8D6E63]' : 'text-white/80'}`}>Kitchen</span>
+            <h1 className={`${isScrolled ? 'text-xl md:text-2xl' : 'text-2xl md:text-3xl'} leading-none transition-all`}>OHANA</h1>
+            <span className={`text-xs md:text-sm font-medium tracking-widest uppercase ${isScrolled ? 'text-[#8D6E63]' : 'text-white/80'}`}>Pizza, Restaurant & Lounge</span>
           </motion.div>
           
           <a 
-            href="https://www.google.com/maps/search/Sunyani" 
+            href="https://www.google.com/maps/search/Kumasi+Abuakwa" 
             target="_blank" 
             rel="noopener noreferrer"
             className={`
@@ -79,7 +80,7 @@ export const Navbar = ({ onNavigate, isLoggedIn, onLogout }: NavbarProps) => {
             onClick={(e) => e.stopPropagation()}
           >
             <MapPin size={18} className={isScrolled ? 'text-[#8D6E63]' : 'text-white/90'} />
-            <span className="text-sm font-medium">Sunyani</span>
+            <span className="text-sm font-medium">Kumasi Abuakwa</span>
           </a>
         </div>
 
@@ -90,7 +91,36 @@ export const Navbar = ({ onNavigate, isLoggedIn, onLogout }: NavbarProps) => {
             <span className={`opacity-70 ${isScrolled ? 'hidden' : 'block'}`}>{format(currentTime, 'EEE, MMM d')}</span>
           </div>
 
-          <div className="flex items-center gap-1 md:gap-2">
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-1 md:gap-2">
+            {/* Cart Icon */}
+            <button 
+              onClick={() => onNavigate?.('CART')}
+              className={`relative flex items-center gap-1 md:gap-2 px-2 md:px-3 py-2 rounded-full transition-colors ${isScrolled ? 'hover:bg-[#8D6E63]/10 text-[#5D4037]' : 'hover:bg-white/10 text-white'}`}
+              title="View Cart"
+            >
+              <ShoppingCart size={20} />
+              {cartItemCount > 0 && (
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#8D6E63] text-white text-xs font-bold rounded-full flex items-center justify-center">
+                  {cartItemCount}
+                </span>
+              )}
+            </button>
+
+            <button 
+              onClick={() => onNavigate?.('ABOUT')}
+              className={`flex items-center gap-1 md:gap-2 px-2 md:px-3 py-2 rounded-full transition-colors ${isScrolled ? 'hover:bg-[#8D6E63]/10 text-[#5D4037]' : 'hover:bg-white/10 text-white'}`}
+            >
+              <span className={`font-medium text-xs md:text-sm`}>About</span>
+            </button>
+
+            <button 
+              onClick={() => onNavigate?.('CONTACT')}
+              className={`flex items-center gap-1 md:gap-2 px-2 md:px-3 py-2 rounded-full transition-colors ${isScrolled ? 'hover:bg-[#8D6E63]/10 text-[#5D4037]' : 'hover:bg-white/10 text-white'}`}
+            >
+              <span className={`font-medium text-xs md:text-sm`}>Contact</span>
+            </button>
+
             <button 
               onClick={() => setShowCallModal(true)}
               className={`flex items-center gap-1 md:gap-2 px-2 md:px-3 py-2 rounded-full transition-colors ${isScrolled ? 'hover:bg-[#8D6E63]/10 text-[#5D4037]' : 'hover:bg-white/10 text-white'}`}
@@ -135,6 +165,15 @@ export const Navbar = ({ onNavigate, isLoggedIn, onLogout }: NavbarProps) => {
                </div>
             )}
           </div>
+
+          {/* Mobile Hamburger Menu */}
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className={`md:hidden p-2 rounded-full transition-colors ${isScrolled ? 'hover:bg-[#8D6E63]/10 text-[#5D4037]' : 'hover:bg-white/10 text-white'}`}
+            aria-label="Menu"
+          >
+            <Menu size={24} />
+          </button>
         </div>
       </div>
     </motion.header>
@@ -229,6 +268,250 @@ export const Navbar = ({ onNavigate, isLoggedIn, onLogout }: NavbarProps) => {
             </div>
           </motion.div>
         </div>
+      )}
+    </AnimatePresence>
+
+    {/* Mobile Menu */}
+    <AnimatePresence>
+      {isMobileMenuOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-[80] md:hidden"
+        >
+          {/* Backdrop */}
+          <div 
+            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+            onClick={() => setIsMobileMenuOpen(false)}
+          />
+          
+          {/* Menu Panel */}
+          <motion.div
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+            className="absolute right-0 top-0 bottom-0 w-[80%] max-w-sm bg-white shadow-2xl flex flex-col overflow-hidden"
+          >
+            {/* Header */}
+            <div className="bg-gradient-to-br from-[#8D6E63] to-[#5D4037] p-6 text-white flex-shrink-0">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h2 className="text-2xl font-bold">OHANA</h2>
+                  <p className="text-sm text-white/80">Pizza, Restaurant & Lounge</p>
+                </div>
+                <button
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="p-2 rounded-full hover:bg-white/20 transition-colors"
+                >
+                  <X size={24} />
+                </button>
+              </div>
+              <div className="text-sm">
+                <p className="font-medium">{format(currentTime, 'h:mm a')}</p>
+                <p className="text-white/70">{format(currentTime, 'EEE, MMM d, yyyy')}</p>
+              </div>
+            </div>
+
+            {/* Menu Items - Scrollable */}
+            <div className="flex-1 overflow-y-auto overscroll-contain p-6 space-y-2">
+              <button
+                onClick={() => {
+                  onNavigate?.('HOME');
+                  setIsMobileMenuOpen(false);
+                }}
+                className="w-full flex items-center gap-3 p-4 rounded-xl hover:bg-[#8D6E63]/10 transition-colors text-left"
+              >
+                <div className="w-10 h-10 rounded-full bg-[#8D6E63]/20 flex items-center justify-center">
+                  <svg className="w-5 h-5 text-[#8D6E63]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="font-semibold text-[#3E2723]">Home</p>
+                  <p className="text-xs text-[#8D6E63]">Back to main page</p>
+                </div>
+              </button>
+
+              <button
+                onClick={() => {
+                  onNavigate?.('MENU');
+                  setIsMobileMenuOpen(false);
+                }}
+                className="w-full flex items-center gap-3 p-4 rounded-xl hover:bg-[#8D6E63]/10 transition-colors text-left"
+              >
+                <div className="w-10 h-10 rounded-full bg-[#8D6E63]/20 flex items-center justify-center">
+                  <svg className="w-5 h-5 text-[#8D6E63]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="font-semibold text-[#3E2723]">Menu</p>
+                  <p className="text-xs text-[#8D6E63]">Browse our offerings</p>
+                </div>
+              </button>
+
+              <button
+                onClick={() => {
+                  onNavigate?.('CART');
+                  setIsMobileMenuOpen(false);
+                }}
+                className="w-full flex items-center gap-3 p-4 rounded-xl hover:bg-[#8D6E63]/10 transition-colors text-left relative"
+              >
+                <div className="w-10 h-10 rounded-full bg-[#8D6E63]/20 flex items-center justify-center relative">
+                  <ShoppingCart className="w-5 h-5 text-[#8D6E63]" />
+                  {cartItemCount > 0 && (
+                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#8D6E63] text-white text-xs font-bold rounded-full flex items-center justify-center">
+                      {cartItemCount}
+                    </span>
+                  )}
+                </div>
+                <div>
+                  <p className="font-semibold text-[#3E2723]">My Cart</p>
+                  <p className="text-xs text-[#8D6E63]">{cartItemCount} {cartItemCount === 1 ? 'item' : 'items'}</p>
+                </div>
+              </button>
+
+              <button
+                onClick={() => {
+                  setShowCallModal(true);
+                  setIsMobileMenuOpen(false);
+                }}
+                className="w-full flex items-center gap-3 p-4 rounded-xl hover:bg-[#8D6E63]/10 transition-colors text-left"
+              >
+                <div className="w-10 h-10 rounded-full bg-[#8D6E63]/20 flex items-center justify-center">
+                  <Phone className="w-5 h-5 text-[#8D6E63]" />
+                </div>
+                <div>
+                  <p className="font-semibold text-[#3E2723]">Call to Order</p>
+                  <p className="text-xs text-[#8D6E63]">+233 123 456 789</p>
+                </div>
+              </button>
+
+              <button
+                onClick={() => {
+                  onNavigate?.('RESERVATION');
+                  setIsMobileMenuOpen(false);
+                }}
+                className="w-full flex items-center gap-3 p-4 rounded-xl hover:bg-[#8D6E63]/10 transition-colors text-left"
+              >
+                <div className="w-10 h-10 rounded-full bg-[#8D6E63]/20 flex items-center justify-center">
+                  <svg className="w-5 h-5 text-[#8D6E63]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="font-semibold text-[#3E2723]">Reservations</p>
+                  <p className="text-xs text-[#8D6E63]">Book a table</p>
+                </div>
+              </button>
+
+              <button
+                onClick={() => {
+                  onNavigate?.('ABOUT');
+                  setIsMobileMenuOpen(false);
+                }}
+                className="w-full flex items-center gap-3 p-4 rounded-xl hover:bg-[#8D6E63]/10 transition-colors text-left"
+              >
+                <div className="w-10 h-10 rounded-full bg-[#8D6E63]/20 flex items-center justify-center">
+                  <svg className="w-5 h-5 text-[#8D6E63]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="font-semibold text-[#3E2723]">About Us</p>
+                  <p className="text-xs text-[#8D6E63]">Our story</p>
+                </div>
+              </button>
+
+              <button
+                onClick={() => {
+                  onNavigate?.('CONTACT');
+                  setIsMobileMenuOpen(false);
+                }}
+                className="w-full flex items-center gap-3 p-4 rounded-xl hover:bg-[#8D6E63]/10 transition-colors text-left"
+              >
+                <div className="w-10 h-10 rounded-full bg-[#8D6E63]/20 flex items-center justify-center">
+                  <Mail className="w-5 h-5 text-[#8D6E63]" />
+                </div>
+                <div>
+                  <p className="font-semibold text-[#3E2723]">Contact Us</p>
+                  <p className="text-xs text-[#8D6E63]">Get in touch</p>
+                </div>
+              </button>
+
+              <button
+                onClick={() => {
+                  onNavigate?.('HELP');
+                  setIsMobileMenuOpen(false);
+                }}
+                className="w-full flex items-center gap-3 p-4 rounded-xl hover:bg-[#8D6E63]/10 transition-colors text-left"
+              >
+                <div className="w-10 h-10 rounded-full bg-[#8D6E63]/20 flex items-center justify-center">
+                  <HelpCircle className="w-5 h-5 text-[#8D6E63]" />
+                </div>
+                <div>
+                  <p className="font-semibold text-[#3E2723]">Help & Support</p>
+                  <p className="text-xs text-[#8D6E63]">Get assistance</p>
+                </div>
+              </button>
+
+              <div className="pt-4 border-t border-[#D7CCC8]">
+                {isLoggedIn ? (
+                  <button
+                    onClick={() => {
+                      onNavigate?.('DASHBOARD');
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className="w-full flex items-center gap-3 p-4 rounded-xl hover:bg-[#8D6E63]/10 transition-colors text-left"
+                  >
+                    <div className="w-10 h-10 rounded-full bg-[#8D6E63]/20 flex items-center justify-center">
+                      <User className="w-5 h-5 text-[#8D6E63]" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-[#3E2723]">My Account</p>
+                      <p className="text-xs text-[#8D6E63]">Kwame</p>
+                    </div>
+                  </button>
+                ) : (
+                  <div className="space-y-2">
+                    <button
+                      onClick={() => {
+                        onNavigate?.('SIGN_IN');
+                        setIsMobileMenuOpen(false);
+                      }}
+                      className="w-full px-4 py-3 rounded-xl font-semibold text-[#8D6E63] border-2 border-[#8D6E63] hover:bg-[#8D6E63]/10 transition-colors"
+                    >
+                      Sign In
+                    </button>
+                    <button
+                      onClick={() => {
+                        onNavigate?.('REGISTER');
+                        setIsMobileMenuOpen(false);
+                      }}
+                      className="w-full px-4 py-3 rounded-xl font-semibold text-white bg-[#8D6E63] hover:bg-[#795548] transition-colors"
+                    >
+                      Register
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className="pt-4 pb-6">
+                <a
+                  href="https://www.google.com/maps/search/Kumasi+Abuakwa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-sm text-[#8D6E63] hover:underline"
+                >
+                  <MapPin size={16} />
+                  <span>Kumasi Abuakwa, Ashanti Region</span>
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
       )}
     </AnimatePresence>
     </>

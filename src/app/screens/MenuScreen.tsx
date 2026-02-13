@@ -17,116 +17,199 @@ interface MenuScreenProps {
   addToCart: (item: MenuItem, quantity: number, instructions?: string) => void;
 }
 
-const CATEGORIES = ['All', 'Appetizers', 'Entrees', 'Desserts', 'Beverages'];
+const CATEGORIES = ['All', 'Pizzas', 'Appetizers', 'Entrees', 'Desserts', 'Beverages', 'Cocktails'];
 
 const MOCK_MENU: MenuItem[] = [
+  // Pizzas
   {
     id: '1',
-    name: 'Jollof Rice',
-    description: 'Aromatic rice cooked in a rich tomato sauce with spices, served with grilled chicken and fried plantains.',
-    price: 15.00,
-    category: 'Entrees',
-    image: 'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=600&q=75&auto=format&fit=crop',
-    badges: []
+    name: 'Margherita Pizza',
+    description: 'Classic wood-fired pizza with fresh mozzarella, tomato sauce, basil, and extra virgin olive oil.',
+    price: 18.00,
+    category: 'Pizzas',
+    image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=75&auto=format&fit=crop',
+    badges: ['Vegetarian']
   },
   {
     id: '2',
-    name: 'Kelewele',
-    description: 'Spicy fried plantain cubes seasoned with ginger, pepper, and aromatic spices. A perfect appetizer.',
-    price: 8.00,
-    category: 'Appetizers',
-    image: 'https://images.unsplash.com/photo-1606923829579-0cb981a83e2e?w=600&q=75&auto=format&fit=crop',
-    badges: ['Vegan', 'Gluten-Free']
+    name: 'Pepperoni Supreme',
+    description: 'Loaded with premium pepperoni, mozzarella cheese, and our signature tomato sauce.',
+    price: 22.00,
+    category: 'Pizzas',
+    image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&q=75&auto=format&fit=crop',
+    badges: []
   },
   {
     id: '3',
-    name: 'Banku with Tilapia',
-    description: 'Fermented corn and cassava dough served with grilled tilapia and spicy pepper sauce.',
-    price: 18.00,
-    category: 'Entrees',
-    image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&q=75&auto=format&fit=crop',
+    name: 'BBQ Chicken Pizza',
+    description: 'Grilled chicken, red onions, cilantro, and tangy BBQ sauce on a crispy crust.',
+    price: 24.00,
+    category: 'Pizzas',
+    image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=75&auto=format&fit=crop',
     badges: []
   },
   {
     id: '4',
-    name: 'Bofrot',
-    description: 'Sweet fried dough balls, crispy on the outside and soft inside. A beloved Ghanaian treat.',
-    price: 6.00,
-    category: 'Desserts',
-    image: 'https://images.unsplash.com/photo-1626094309830-abbb0c99da4a?w=600&q=75&auto=format&fit=crop',
+    name: 'Vegetarian Delight',
+    description: 'Bell peppers, mushrooms, olives, onions, and fresh tomatoes with mozzarella.',
+    price: 20.00,
+    category: 'Pizzas',
+    image: 'https://images.unsplash.com/photo-1511689660979-10d2b1aada49?w=600&q=75&auto=format&fit=crop',
     badges: ['Vegetarian']
   },
   {
     id: '5',
-    name: 'Sobolo',
-    description: 'Refreshing hibiscus drink infused with ginger, pineapple, and cloves. Served chilled.',
-    price: 5.00,
-    category: 'Beverages',
-    image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=75&auto=format&fit=crop',
-    badges: ['Vegan', 'Gluten-Free']
+    name: 'Meat Lovers',
+    description: 'Pepperoni, sausage, bacon, ham, and ground beef with extra cheese.',
+    price: 26.00,
+    category: 'Pizzas',
+    image: 'https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?w=600&q=75&auto=format&fit=crop',
+    badges: []
   },
+  
+  // Appetizers
   {
     id: '6',
-    name: 'Waakye',
-    description: 'Rice and beans cooked with millet leaves, served with spaghetti, gari, boiled egg, and shito.',
-    price: 12.00,
-    category: 'Entrees',
-    image: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600&q=75&auto=format&fit=crop',
+    name: 'Garlic Bread',
+    description: 'Freshly baked bread with garlic butter, herbs, and melted mozzarella.',
+    price: 8.00,
+    category: 'Appetizers',
+    image: 'https://images.unsplash.com/photo-1573140401552-388e3ead0b5e?w=600&q=75&auto=format&fit=crop',
     badges: ['Vegetarian']
   },
   {
     id: '7',
-    name: 'Red Red',
-    description: 'Black-eyed peas stewed in palm oil with tomatoes and spices, served with fried plantains.',
-    price: 10.00,
-    category: 'Entrees',
-    image: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=600&q=75&auto=format&fit=crop',
-    badges: ['Vegan']
-  },
-  {
-    id: '8',
-    name: 'Groundnut Soup',
-    description: 'Rich peanut-based soup with chicken, vegetables, and traditional spices. Served with fufu.',
-    price: 16.00,
-    category: 'Entrees',
-    image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=75&auto=format&fit=crop',
+    name: 'Buffalo Wings',
+    description: 'Crispy chicken wings tossed in spicy buffalo sauce, served with ranch dip.',
+    price: 14.00,
+    category: 'Appetizers',
+    image: 'https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=600&q=75&auto=format&fit=crop',
     badges: []
   },
   {
+    id: '8',
+    name: 'Mozzarella Sticks',
+    description: 'Golden fried mozzarella cheese sticks with marinara sauce.',
+    price: 10.00,
+    category: 'Appetizers',
+    image: 'https://images.unsplash.com/photo-1531749668029-2db88e4276c7?w=600&q=75&auto=format&fit=crop',
+    badges: ['Vegetarian']
+  },
+  
+  // Entrees
+  {
     id: '9',
-    name: 'Fufu with Light Soup',
-    description: 'Pounded cassava and plantain served with aromatic tomato-based light soup with goat meat.',
-    price: 14.00,
+    name: 'Grilled Salmon',
+    description: 'Fresh Atlantic salmon grilled to perfection, served with roasted vegetables and lemon butter sauce.',
+    price: 28.00,
     category: 'Entrees',
-    image: 'https://images.unsplash.com/photo-1626200419199-391ae4be7a41?w=600&q=75&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=75&auto=format&fit=crop',
     badges: ['Gluten-Free']
   },
   {
     id: '10',
-    name: 'Fried Yam with Shito',
-    description: 'Crispy golden fried yam served with spicy black pepper sauce (shito).',
-    price: 7.00,
-    category: 'Appetizers',
-    image: 'https://images.unsplash.com/photo-1623428187969-5da2dcea5ebf?w=600&q=75&auto=format&fit=crop',
-    badges: ['Vegan']
-  },
-  {
-    id: '11',
-    name: 'Grilled Tilapia',
-    description: 'Whole tilapia marinated in spices and grilled to perfection, served with banku and pepper sauce.',
-    price: 20.00,
+    name: 'Ribeye Steak',
+    description: 'Premium 12oz ribeye steak with garlic mashed potatoes and seasonal vegetables.',
+    price: 35.00,
     category: 'Entrees',
-    image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=600&q=75&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1558030006-450675393462?w=600&q=75&auto=format&fit=crop',
     badges: ['Gluten-Free']
   },
   {
+    id: '11',
+    name: 'Chicken Alfredo Pasta',
+    description: 'Creamy alfredo sauce with grilled chicken over fettuccine pasta.',
+    price: 22.00,
+    category: 'Entrees',
+    image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600&q=75&auto=format&fit=crop',
+    badges: []
+  },
+  
+  // Desserts
+  {
     id: '12',
-    name: 'Chin Chin',
-    description: 'Crunchy fried dough snacks with a hint of nutmeg. Perfect with tea or as a sweet treat.',
-    price: 5.00,
+    name: 'Tiramisu',
+    description: 'Classic Italian dessert with layers of coffee-soaked ladyfingers and mascarpone cream.',
+    price: 9.00,
     category: 'Desserts',
-    image: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=600&q=75&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600&q=75&auto=format&fit=crop',
     badges: ['Vegetarian']
+  },
+  {
+    id: '13',
+    name: 'Chocolate Lava Cake',
+    description: 'Warm chocolate cake with a molten center, served with vanilla ice cream.',
+    price: 10.00,
+    category: 'Desserts',
+    image: 'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=600&q=75&auto=format&fit=crop',
+    badges: ['Vegetarian']
+  },
+  {
+    id: '14',
+    name: 'Cheesecake',
+    description: 'Creamy New York-style cheesecake with berry compote.',
+    price: 8.00,
+    category: 'Desserts',
+    image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600&q=75&auto=format&fit=crop',
+    badges: ['Vegetarian']
+  },
+  
+  // Beverages
+  {
+    id: '15',
+    name: 'Fresh Lemonade',
+    description: 'Freshly squeezed lemonade with mint.',
+    price: 5.00,
+    category: 'Beverages',
+    image: 'https://images.unsplash.com/photo-1523677011781-c91d1bbe2f9d?w=600&q=75&auto=format&fit=crop',
+    badges: ['Vegan']
+  },
+  {
+    id: '16',
+    name: 'Iced Coffee',
+    description: 'Cold brew coffee served over ice with your choice of milk.',
+    price: 6.00,
+    category: 'Beverages',
+    image: 'https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?w=600&q=75&auto=format&fit=crop',
+    badges: []
+  },
+  
+  // Cocktails (Lounge)
+  {
+    id: '17',
+    name: 'Ohana Sunset',
+    description: 'Signature cocktail with rum, passion fruit, pineapple juice, and a splash of grenadine.',
+    price: 12.00,
+    category: 'Cocktails',
+    image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600&q=75&auto=format&fit=crop',
+    badges: []
+  },
+  {
+    id: '18',
+    name: 'Mojito',
+    description: 'Classic Cuban cocktail with white rum, fresh mint, lime, sugar, and soda water.',
+    price: 10.00,
+    category: 'Cocktails',
+    image: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=600&q=75&auto=format&fit=crop',
+    badges: []
+  },
+  {
+    id: '19',
+    name: 'Margarita',
+    description: 'Tequila, triple sec, and fresh lime juice served on the rocks with salt rim.',
+    price: 11.00,
+    category: 'Cocktails',
+    image: 'https://images.unsplash.com/photo-1609951651556-5334e2706168?w=600&q=75&auto=format&fit=crop',
+    badges: []
+  },
+  {
+    id: '20',
+    name: 'Espresso Martini',
+    description: 'Vodka, coffee liqueur, and fresh espresso shaken to perfection.',
+    price: 13.00,
+    category: 'Cocktails',
+    image: 'https://images.unsplash.com/photo-1536935338788-846bb9981813?w=600&q=75&auto=format&fit=crop',
+    badges: []
   }
 ];
 

@@ -100,8 +100,8 @@ export const ContactScreen = ({ onNavigate }: InfoScreenProps) => (
           </div>
           <div>
             <h4 className="font-bold text-[#3E2723]">Visit Us</h4>
-            <p className="text-[#5D4037] text-sm mt-1">Esbak Kitchen<br/>Sunyani, Bono Region<br/>Ghana</p>
-            <a href="https://www.google.com/maps/search/Sunyani" target="_blank" rel="noopener noreferrer" className="text-[#8D6E63] text-xs font-bold uppercase mt-2 inline-block hover:underline">Get Directions</a>
+            <p className="text-[#5D4037] text-sm mt-1">Ohana Pizza, Restaurant and Lounge<br/>Kumasi Abuakwa, Ashanti Region<br/>Ghana</p>
+            <a href="https://www.google.com/maps/search/Kumasi+Abuakwa" target="_blank" rel="noopener noreferrer" className="text-[#8D6E63] text-xs font-bold uppercase mt-2 inline-block hover:underline">Get Directions</a>
           </div>
         </div>
 
@@ -123,7 +123,7 @@ export const ContactScreen = ({ onNavigate }: InfoScreenProps) => (
           <div>
             <h4 className="font-bold text-[#3E2723]">Email Us</h4>
             <p className="text-[#5D4037] text-sm mt-1">General inquiries</p>
-            <a href="mailto:hello@esbakkitchen.com" className="text-[#8D6E63] font-medium block mt-1 hover:underline">hello@esbakkitchen.com</a>
+            <a href="mailto:hello@ohanapizza.com" className="text-[#8D6E63] font-medium block mt-1 hover:underline">hello@ohanapizza.com</a>
           </div>
         </div>
       </motion.div>
@@ -150,12 +150,12 @@ export const AboutScreen = ({ onNavigate }: InfoScreenProps) => (
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}>
-          <h3 className="text-2xl font-bold text-[#3E2723] mb-4">Authentic Ghanaian Hospitality</h3>
+          <h3 className="text-2xl font-bold text-[#3E2723] mb-4">Authentic Dining & Entertainment</h3>
           <p className="text-[#5D4037]/90 leading-relaxed mb-4">
-            Founded in the heart of Sunyani, Esbak Kitchen began with a simple mission: to serve authentic, soul-warming Ghanaian dishes in a modern, welcoming environment.
+            Founded in the heart of Kumasi Abuakwa, Ohana Pizza, Restaurant and Lounge began with a simple mission: to serve delicious pizza, authentic cuisine, and provide a vibrant lounge experience in a modern, welcoming environment.
           </p>
           <p className="text-[#5D4037]/90 leading-relaxed">
-            We believe that great food brings people together. That's why we source our ingredients locally from farmers in the Bono Region, ensuring every bite bursts with freshness and flavor.
+            We believe that great food and atmosphere bring people together. That's why we source our ingredients locally from farmers in the Ashanti Region, ensuring every bite bursts with freshness and flavor, while our lounge offers the perfect ambiance for relaxation and entertainment.
           </p>
         </motion.div>
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }} className="grid grid-cols-2 gap-4">
